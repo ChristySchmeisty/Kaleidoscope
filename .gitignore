@@ -1,0 +1,8 @@
+node_modules/
+dist/
+# local app data when running a built copy from inside the repo
+data/
+daten/
+*.log
+.DS_Store
+Thumbs.db

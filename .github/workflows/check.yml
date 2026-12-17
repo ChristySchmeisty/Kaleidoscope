@@ -1,0 +1,18 @@
+# Quick sanity check on every push / pull request (syntax of all files, versions, module list).
+name: Check
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/check.js
+      - run: node tools/build-single.js dist/kaleidoscope-single.html

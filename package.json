@@ -1,0 +1,38 @@
+{
+  "name": "kaleidoscope",
+  "productName": "Kaleidoscope",
+  "version": "26.0.0",
+  "description": "Music-reactive kaleidoscope for Spotify: kaleidoscope worlds, synthwave road trip, ASCII cover art and a GIF dance party.",
+  "main": "desktop/main.js",
+  "private": true,
+  "author": "lukas",
+  "scripts": {
+    "start": "electron . --windowed",
+    "start:full": "electron .",
+    "check": "node tools/check.js",
+    "single": "node tools/build-single.js",
+    "update-file": "node tools/make-update.js",
+    "bump": "node tools/bump.js",
+    "dist": "npm run check && electron-builder --win zip --publish never && node tools/make-update.js",
+    "dist:dir": "electron-builder --win dir --publish never"
+  },
+  "kaleidoscope": {
+    "minShell": "26.0.0",
+    "updateRepo": ""
+  },
+  "devDependencies": {
+    "electron": "45.8.1",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "io.github.kaleidoscope.app",
+    "productName": "Kaleidoscope",
+    "artifactName": "Kaleidoscope-${version}-win-x64.${ext}",
+    "directories": { "output": "dist" },
+    "files": ["desktop/**", "package.json"],
+    "extraFiles": [{ "from": "app", "to": "app" }],
+    "asar": true,
+    "win": { "target": [{ "target": "zip", "arch": ["x64"] }], "icon": "assets/icon.png" },
+    "linux": { "target": ["dir"], "icon": "assets/icon.png" }
+  }
+}

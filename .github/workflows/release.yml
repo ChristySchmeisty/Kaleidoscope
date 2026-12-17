@@ -1,0 +1,57 @@
+# Builds the Windows release whenever a version tag (v26.1.0, …) is pushed:
+#   - Kaleidoscope-<version>-win-x64.zip  (complete portable app)
+#   - app-update.json                     (what the installed apps download to update themselves)
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Check files and version (the tag must match the app version)
+        run: node tools/check.js ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+
+      - name: Tell the app where its updates come from
+        shell: bash
+        run: node tools/set-update-repo.js "$GITHUB_REPOSITORY"
+
+      - name: Build Windows ZIP
+        run: npx electron-builder --win zip --publish never
+
+      - name: Build app-update.json
+        run: node tools/make-update.js dist/app-update.json
+
+      - name: Upload build (for manual runs)
+        if: github.ref_type != 'tag'
+        uses: actions/upload-artifact@v4
+        with:
+          name: kaleidoscope-windows
+          path: |
+            dist/*.zip
+            dist/app-update.json
+
+      - name: Publish GitHub release
+        if: github.ref_type == 'tag'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/*.zip
+            dist/app-update.json
+          body_path: dist/release-notes.md
+          fail_on_unmatched_files: true
