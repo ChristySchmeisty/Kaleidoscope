@@ -243,7 +243,7 @@
       </div>
     </div>
 
-    <div class="hint">O = Modus (Kaleidoskop / Roadtrip / ASCII / GIF-Party / See) • Leertaste = Schweben/Anhalten • Doppelklick = Vollbild • T = Tap • D = Scope • N = neuer Song • E = Einstellungen • W = nächste Welt • B = Blüte • L/K = gefällt/stört • R = Aufnahme (M/X = Marker) • Doppelklick auf Regler = Standard • <span id="ver">v26</span></div>
+    <div class="hint">O = Modus (Kaleidoskop / Roadtrip / ASCII / GIF-Party / See / Piste) • Leertaste = Schweben/Anhalten • Doppelklick = Vollbild • T = Tap • D = Scope • N = neuer Song • E = Einstellungen • W = nächste Welt • B = Blüte • L/K = gefällt/stört • R = Aufnahme (M/X = Marker) • Doppelklick auf Regler = Standard • <span id="ver">v26</span></div>
   </div>
 
   <div id="settings">
@@ -251,7 +251,7 @@
 
     <div class="section-label">Modus</div>
     <div class="seg-toggle" id="modeToggle">
-      <button data-v="kaleido" class="active">🔮 Kaleido</button><button data-v="road">🌴 Roadtrip</button><button data-v="ascii">⌨ ASCII</button><button data-v="gif">🐾 GIF-Party</button><button data-v="sea">🌊 See</button>
+      <button data-v="kaleido" class="active">🔮 Kaleido</button><button data-v="road">🌴 Roadtrip</button><button data-v="ascii">⌨ ASCII</button><button data-v="gif">🐾 GIF-Party</button><button data-v="sea">🌊 See</button><button data-v="ski">⛷ Piste</button>
     </div>
     <div class="set-note">Taste <b>O</b> wechselt den Modus. Unten stehen nur die Einstellungen des gewählten Modus.</div>
 
@@ -380,6 +380,22 @@
     <div class="set-note">1-Bit ist eine Hommage an den Look von „Return of the Obra Dinn“: Bei jedem Drop bleibt die Zeit stehen und die Kamera fährt um das Schiff. Tasten: B = Blitz, S = Schiff, P = Stil, Z = Moment einfrieren, Leertaste = Zeit anhalten.</div>
     </div>
 
+    <div data-mode="ski">
+    <div class="section-label">Skipiste</div>
+    <div class="set-note">Nachts am Berg: Jede erkannte Note schickt einen Skifahrer los. Farbe = Ton (C rot … H pink), hell und klein = hoch, dunkel und groß = tief. Die Spuren malen über den Song ein Bild, ein Drop zündet ein Feuerwerk, beim Songwechsel walzt die Pistenraupe alles glatt.</div>
+    <div class="lookahead-row"><span>Routen</span>
+      <div class="seg-toggle" id="skiRouteToggle"><button data-v="0">Regenbogen</button><button data-v="1">Frei</button></div></div>
+    <div class="lookahead-row"><span>Spuren</span>
+      <div class="seg-toggle" id="skiTrailToggle"><button data-v="0">Verblassen</button><button data-v="1">Bis Songende</button></div></div>
+    <div class="lookahead-row"><span>Notenerkennung</span>
+      <div class="seg-toggle" id="skiSensToggle"><button data-v="0">Ruhig</button><button data-v="1">Normal</button><button data-v="2">Alles</button></div></div>
+    <div class="lookahead-row"><span>Notennamen</span>
+      <div class="seg-toggle" id="skiNamesToggle"><button data-v="1">An</button><button data-v="0">Aus</button></div></div>
+    <div class="lookahead-row"><span>Auflösung</span>
+      <div class="seg-toggle" id="skiResToggle"><button data-v="0">grob</button><button data-v="1">fein</button><button data-v="2">sehr fein</button></div></div>
+    <div class="set-note">„Regenbogen“: jeder Ton hat seine eigene Bahn. „Ruhig“ zeigt weniger, aber sicherere Noten, „Alles“ erwischt mehr. Tasten: B = Feuerwerk, G = Pistenraupe, V = Routen wechseln, Leertaste = anhalten.</div>
+    </div>
+
     <div data-mode="kaleido">
     <div class="section-label">Muster & Bewegung</div>
     <div class="set-group">
@@ -463,6 +479,7 @@
   <script src="module/09-modus-ascii.js"></script>
   <script src="module/09-modus-gifparty.js"></script>
   <script src="module/09-modus-see.js"></script>
+  <script src="module/09-modus-ski.js"></script>
   <script src="module/10-modi.js"></script>
   <script src="module/11-audio-songs.js"></script>
   <script src="module/12-einstellungen.js"></script>

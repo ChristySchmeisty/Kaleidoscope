@@ -1,7 +1,7 @@
-// Kaleidoskop – Modi: Kaleidoskop, Synthwave-Roadtrip, ASCII-Cover, GIF-Party, Stürmische See. Umschalten mit Taste O oder oben in den Einstellungen.
+// Kaleidoskop – Modi: Kaleidoskop, Synthwave-Roadtrip, ASCII-Cover, GIF-Party, Stürmische See, Skipiste. Umschalten mit Taste O oder oben in den Einstellungen.
 // Kein automatischer Wechsel. Roadtrip und ASCII brauchen WebGL2 (fast jeder Rechner); ohne bleibt das Kaleidoskop.
-const APP_MODES = ['kaleido', 'road', 'ascii', 'gif', 'sea'];
-const APP_MODE_NAMES = { kaleido: 'Kaleidoskop', road: 'Synthwave-Roadtrip', ascii: 'ASCII-Cover', gif: 'GIF-Party', sea: 'Stürmische See' };
+const APP_MODES = ['kaleido', 'road', 'ascii', 'gif', 'sea', 'ski'];
+const APP_MODE_NAMES = { kaleido: 'Kaleidoskop', road: 'Synthwave-Roadtrip', ascii: 'ASCII-Cover', gif: 'GIF-Party', sea: 'Stürmische See', ski: 'Skipiste' };
 let appMode = 'kaleido', modeNext = null, modeFade = 1;
 function modeAvailable(m) { return m === 'kaleido' || !!IS_GL2; }
 function modeReady(m) {                                      // Shader erst beim ersten Gebrauch bauen (schnellerer Start)
@@ -9,6 +9,7 @@ function modeReady(m) {                                      // Shader erst beim
   if (m === 'ascii') { if (!ASC.ok) ASC.init(); return ASC.ok; }
   if (m === 'gif') { if (!DANCE.ok) DANCE.init(); return DANCE.ok; }
   if (m === 'sea') { if (!SEA.ok) SEA.init(); return SEA.ok; }
+  if (m === 'ski') { if (!SKI.ok) SKI.init(); return SKI.ok; }
   return true;
 }
 function applyModeUI(m) {

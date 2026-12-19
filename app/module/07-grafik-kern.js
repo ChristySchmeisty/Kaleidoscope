@@ -187,12 +187,14 @@ window.addEventListener('keydown', (e) => {
     if (appMode === 'road' && RT.ok) notify('Roadtrip: ' + RT.randomNow(), 1800);     // im Roadtrip: sofort etwas am Straßenrand
     else if (appMode === 'gif' && DANCE.ok) { DANCE.swapOne(); notify('Tänzerwechsel', 1400); }
     else if (appMode === 'sea' && SEA.ok) SEA.bolt();
+    else if (appMode === 'ski' && SKI.ok) { SKI.fireworks(); notify('🎆 Feuerwerk', 1400); }
     else if (appMode === 'kaleido') { look.fl = null; look.flCool = 0; look.nn = null; if (look.maybeFlower('phrase', 10)) notify('Blüte: ' + FLOWER_NAMES[look.flowerType], 2000); }
   }
   if (k === ' ') { e.preventDefault(); isHoverPaused = !isHoverPaused;
     if (appMode === 'road') notify(isHoverPaused ? '⏸ Angehalten – Leertaste: weiterfahren' : '▶ Weiter geht’s', 1600);
     if (appMode === 'gif') notify(isHoverPaused ? '🧊 Freeze! – Leertaste: weitertanzen' : '💃 Weiter geht’s', 1600);
-    if (appMode === 'sea') notify(isHoverPaused ? '❄ Zeit angehalten – Leertaste: weiter' : '▶ Weiter geht’s', 1600); }
+    if (appMode === 'sea') notify(isHoverPaused ? '❄ Zeit angehalten – Leertaste: weiter' : '▶ Weiter geht’s', 1600);
+    if (appMode === 'ski') notify(isHoverPaused ? '⏸ Piste angehalten – Leertaste: weiter' : '▶ Weiter geht’s', 1600); }
   if (['1', '2', '3', '4', '5', '6'].includes(k)) {
     const target = presetOrder[parseInt(k) - 1];
     document.querySelector(`.preset-btn[data-preset="${target}"]`)?.click();
@@ -218,6 +220,7 @@ function tasteNote(kind) {
     ascii: appMode === 'ascii' && ASC.ok ? ASC.describe() : null,
     gifParty: appMode === 'gif' && DANCE.ok ? DANCE.describe() : null,
     see: appMode === 'sea' && SEA.ok ? SEA.describe() : null,
+    skipiste: appMode === 'ski' && SKI.ok ? SKI.describe() : null,
     leistung: PERF.describe(), filter: FILTER.mode ? 'CCTV' : '', aufloesung: Math.round(renderScale * 100) + '%'
   });
   LS.set('kal.taste', JSON.stringify(list.slice(-500)));

@@ -105,6 +105,7 @@ function render(now) {
     bar: B ? B.barStep : 0, paused: isHoverPaused, idle, energy: sEnergy });
   if (appMode === 'sea' && SEA.ok) SEA.step(dt, { lockOk, bpm: lockOk ? B.bpm : 96, beatPh: lockOk ? clamp01(1 - (B.nextBeat - B.n) / B.P) : 0,
     bass: M.bass, kick: M.kick, drop: M.drop, energy: sEnergy, idle, paused: isHoverPaused, cols: [currCol1, currCol2, currCol3] });
+  if (appMode === 'ski' && SKI.ok) SKI.step(dt, { drop: M.drop, idle, hasAudio: !!B, paused: isHoverPaused, cols: [currCol1, currCol2, currCol3] });
   if (appMode === 'road' && RT.ok) {
     RT.setArtist(sp.track && sp.track.artists);
     RT.step({ dt, bpm: lockOk ? Math.max(70, Math.min(150, B.bpm)) : 105, lockOk,
@@ -176,6 +177,7 @@ function render(now) {
       else if (idle > 0.5) statsEl.textContent = `Ruhe-Modus • wartet auf Musik${paused ? ' (Spotify pausiert)' : ''}${recTag}`;
       else if (appMode === 'road') statsEl.textContent = `Roadtrip • ${RT_ZONES[RT.curZone()]}${RT.S.curTown ? ' (' + RT.S.curTown[0] + ')' : ''} • ${Math.round(fpsAvg)} fps${perfTag()}${dirTag}${recTag}`;
       else if (appMode === 'sea') statsEl.textContent = `Stürmische See • ${SEA.set.ship ? 'Kutter' : 'Brigg'} • ${SEA.set.style ? '1-Bit' : 'Pixel'}${SEA.frozen ? ' • ❄' : ''} • ${Math.round(fpsAvg)} fps${perfTag()}${dirTag}${recTag}`;
+      else if (appMode === 'ski') statsEl.textContent = `Skipiste • ${SKI.set.route ? 'frei' : 'Regenbogen'} • ${SKI.skiers} Fahrer${SKI.grooming ? ' • 🚜' : ''} • ${Math.round(fpsAvg)} fps${perfTag()}${dirTag}${recTag}`;
       else if (appMode === 'gif') statsEl.textContent = `GIF-Party • ${DANCE.ok ? DANCE.slots.filter(d => d.ready && !d.leaving).length : 0} tanzen • ${DANCE.lib.length} GIFs • ${Math.round(fpsAvg)} fps${perfTag()}${dirTag}${recTag}`;
       else if (appMode === 'ascii') statsEl.textContent = `ASCII-Cover • ${ASC_MODES[ASC.shaderMode()]} • ${Math.round(fpsAvg)} fps${perfTag()}${dirTag}${recTag}`;
       else statsEl.textContent = `${look.name} • ${WORLD_NAMES[look.worldMix > 0 ? look.worldNext : look.world]} • ${segA} Achsen • ${Math.round(fpsAvg)} fps${perfTag()}${dirTag}${recTag}`;
@@ -298,6 +300,9 @@ function render(now) {
     frame.w3 = 1;
   } else if (appMode === 'sea' && SEA.ok) {
     SEA.render(post.scene, 1);
+    frame.w3 = 1;
+  } else if (appMode === 'ski' && SKI.ok) {
+    SKI.render(post.scene, 1);
     frame.w3 = 1;
   } else if (appMode === 'gif' && DANCE.ok) {
     let bgTex = null;
