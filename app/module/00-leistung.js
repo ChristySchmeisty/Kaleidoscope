@@ -1,4 +1,4 @@
-// Kaleidoskop – Leistung: Voll / Mittel / Light (+ Auto) und Bild-Filter (CCTV, Röhre).
+// Kaleidoskop – Leistung: Voll / Mittel / Light (+ Auto) und Bild-Filter (CCTV, Röhre, 1-Bit).
 // Die Stufe wird pro Rechner gemerkt (erkannt an der Grafikkarte). So können die übrigen Einstellungen im portablen
 // Ordner mitwandern, und trotzdem läuft der starke PC voll und der Laptop light.
 const PERF_LEVELS = {
@@ -45,12 +45,13 @@ const PERF = {
 // Versteckt nebenbei eine niedrige Auflösung – ideal für Light.
 // Röhre: gewölbte Scheibe, Zeilen, Lochmaske, Überstrahlen. Moduswechsel = Fernseher aus und wieder an, oben rechts der Kanal.
 const FILTER = { mode: 0, onT: 0, tvOn() { return this.mode === 2 ? Math.min(1, (performance.now() - this.onT) / 900) : 1; } };
-const CCTV_CAMS = { kaleido: 'CAM 01 · LOBBY', road: 'CAM 02 · HIGHWAY', ascii: 'CAM 03 · SERVERRAUM', gif: 'CAM 04 · TANZFLÄCHE' };
+const CCTV_CAMS = { kaleido: 'CAM 01 · LOBBY', road: 'CAM 02 · HIGHWAY', ascii: 'CAM 03 · SERVERRAUM', gif: 'CAM 04 · TANZFLÄCHE', sea: 'CAM 05 · AUSGUCK' };
+const FILTER_BIT = [[0.17, 0.13, 0.09], [0.94, 0.89, 0.78]];           // 1-Bit-Filter: dunkles Braun auf Papier
 function filterSet(m) {
   if (m === 2 && FILTER.mode !== 2) { FILTER.onT = performance.now(); crtChannel(true); }   // Röhre schaltet sich ein
   FILTER.mode = m; perfRefreshUI(); cctvOsd(); if (PERF.ready) PERF.apply();
 }
-const CRT_CH = { kaleido: ['01', 'KALEIDOSKOP'], road: ['02', 'ROADTRIP'], ascii: ['03', 'ASCII'], gif: ['04', 'GIF-PARTY'] };
+const CRT_CH = { kaleido: ['01', 'KALEIDOSKOP'], road: ['02', 'ROADTRIP'], ascii: ['03', 'ASCII'], gif: ['04', 'GIF-PARTY'], sea: ['05', 'SEE'] };
 let crtLastMode = null, crtHideT = 0;
 function crtChannel(force) {
   let el = document.getElementById('crtOsd');
@@ -97,6 +98,7 @@ function perfRefreshUI() {
 document.addEventListener('DOMContentLoaded', () => {
   const ft = document.getElementById('filterToggle');                 // Knopf „Röhre“ ergänzen (ohne HTML-Änderung)
   if (ft && !ft.querySelector('[data-v="2"]')) { const b = document.createElement('button'); b.dataset.v = '2'; b.textContent = '📺 Röhre'; ft.appendChild(b); }
+  if (ft && !ft.querySelector('[data-v="3"]')) { const b = document.createElement('button'); b.dataset.v = '3'; b.textContent = '◐ 1-Bit'; ft.appendChild(b); }
   document.querySelectorAll('#perfToggle button').forEach(b => b.addEventListener('click', () => { PERF.set(b.dataset.v); notify('Leistung: ' + PERF.describe(), 1500); }));
   document.querySelectorAll('#filterToggle button').forEach(b => b.addEventListener('click', () => { filterSet(+b.dataset.v); if (typeof saveSettings === 'function') saveSettings(); }));
 });

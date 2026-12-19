@@ -1,5 +1,15 @@
 # Changelog
 
+## v26.1.0 – 2026-12-19
+
+- New mode 🌊 **Stormy sea**: a brig (or a trawler) in a storm, rendered as pixel art. The big swell rolls in time
+  (every 2 bars, every 4 on fast songs), bass raises the sea, a drop sends a rogue wave, lightning on the beat in the cover colours.
+  The ship floats with its own physics. Lots of details: stern windows, lanterns, rigging, crew, radar, nets …
+- Style **1-bit** for the sea – a homage to the look of *Return of the Obra Dinn*: two colours, outlines, dithering.
+  On every drop time stands still and the camera circles the frozen ship. Space stops time, Z freezes a moment.
+- New filter **◐ 1-bit** for every mode (Settings → Light & colour → Filter).
+- Song title field now shows its status texts in English too.
+
 ## v26.0.0 – 2026-12-17
 
 - Project moved to GitHub: releases are built automatically, installed apps update themselves on start.

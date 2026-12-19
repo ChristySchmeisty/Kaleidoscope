@@ -39,8 +39,8 @@ const I18N_EN = {
   'Nachzieh-Spuren entlang der Flugrichtung und weiches Leuchten. 0 % = klares Bild ohne Spuren.':
     'Motion trails along the flight direction and soft glow. 0 % = clear image without trails.',
   'Nachglühen': 'Afterglow',
-  'O = Modus (Kaleidoskop / Roadtrip / ASCII / GIF-Party) • Leertaste = Schweben/Anhalten • Doppelklick = Vollbild • T = Tap • D = Scope • N = neuer Song • E = Einstellungen • W = nächste Welt • B = Blüte • L/K = gefällt/stört • R = Aufnahme (M/X = Marker) • Doppelklick auf Regler = Standard •':
-    'O = mode (Kaleidoscope / Road trip / ASCII / GIF party) • Space = hover/stop • Double-click = fullscreen • T = tap • D = scope • N = new song • E = settings • W = next world • B = bloom • L/K = like/dislike • R = recording (M/X = markers) • Double-click a slider = default •',
+  'O = Modus (Kaleidoskop / Roadtrip / ASCII / GIF-Party / See) • Leertaste = Schweben/Anhalten • Doppelklick = Vollbild • T = Tap • D = Scope • N = neuer Song • E = Einstellungen • W = nächste Welt • B = Blüte • L/K = gefällt/stört • R = Aufnahme (M/X = Marker) • Doppelklick auf Regler = Standard •':
+    'O = mode (Kaleidoscope / Road trip / ASCII / GIF party / Sea) • Space = hover/stop • Double-click = fullscreen • T = tap • D = scope • N = new song • E = settings • W = next world • B = bloom • L/K = like/dislike • R = recording (M/X = markers) • Double-click a slider = default •',
   // ---------- settings ----------
   '⚙ Einstellungen': '⚙ Settings',
   'Alles auf Standard (Farben & Spotify bleiben)': 'Everything back to default (colours & Spotify stay)',
@@ -125,6 +125,16 @@ const I18N_EN = {
   '. Den Ton hörst du dann verzögert über diese Seite – Bild und Ton laufen synchron, die Analyse „sieht“ aber Drops und Breaks schon vorher.':
     '. You then hear the sound delayed through this page – picture and sound stay in sync, but the analysis “sees” drops and breaks in advance.',
   'Automatisch': 'Automatic', 'An': 'On', '↻ Jetzt prüfen': '↻ Check now', 'prüfe …': 'checking …',
+  // ---------- Stürmische See ----------
+  '🌊 See': '🌊 Sea', 'Stürmische See': 'Stormy sea', 'Schiff': 'Ship', 'Brigg': 'Brig', 'Kutter': 'Trawler', 'Pixel': 'Pixel', '1-Bit': '1-bit',
+  '1-Bit-Farben': '1-bit colours', 'Papier': 'Paper', 'Bernstein': 'Amber', 'Phosphor': 'Phosphor', 'Cover': 'Cover', 'Auflösung': 'Resolution',
+  'grob': 'coarse', 'mittel': 'medium', 'fein': 'fine', 'sehr fein': 'very fine', 'Einfrieren bei Drop': 'Freeze on drop', '◐ 1-Bit': '◐ 1-bit',
+  'Ein Schiff im Sturm als Pixel-Bild. Die große Welle läuft im Takt, Bass hebt den Seegang, ein Drop schickt eine Riesenwelle, Blitze kommen in den Cover-Farben.':
+    'A ship in a storm as pixel art. The big swell rolls in time, bass raises the sea, a drop sends a rogue wave, lightning comes in the cover colours.',
+  '1-Bit ist eine Hommage an den Look von „Return of the Obra Dinn“: Bei jedem Drop bleibt die Zeit stehen und die Kamera fährt um das Schiff. Tasten: B = Blitz, S = Schiff, P = Stil, Z = Moment einfrieren, Leertaste = Zeit anhalten.':
+    '1-bit is a homage to the look of “Return of the Obra Dinn”: on every drop time stands still and the camera circles the ship. Keys: B = lightning, S = ship, P = style, Z = freeze the moment, Space = stop time.',
+  '❄ Zeit angehalten – Leertaste: weiter': '❄ Time stopped – Space: continue',
+  'AUSGUCK': 'CROW’S NEST', 'SEE': 'SEA',
   // ---------- names ----------
   'Fraktal': 'Fractal', 'Raum-Tunnel': 'Space tunnel', 'Organische Höhle': 'Organic cave', 'Hyperraum': 'Hyperspace',
   'Lilie': 'Lily', 'Hibiskus': 'Hibiscus', 'Zackenstern': 'Spiky star', 'Dahlie': 'Dahlia', 'Kirschblüte': 'Cherry blossom', 'Sonnenblume': 'Sunflower', 'Orchidee': 'Orchid',
@@ -173,6 +183,8 @@ const I18N_EN = {
 // Texts with changing parts. Each entry: [regex on German text, function(match, tr) -> English]
 const I18N_PATTERNS = [
   [/^Welt: (.+)$/, (m, t) => 'World: ' + t(m[1])],
+  [/^Schiff: (.+)$/, (m, t) => 'Ship: ' + t(m[1])],
+  [/^Stil: (.+)$/, (m, t) => 'Style: ' + t(m[1])],
   [/^Blüte: (.+)$/, (m, t) => 'Bloom: ' + t(m[1])],
   [/^Modus: (.+)$/, (m, t) => 'Mode: ' + t(m[1])],
   [/^Roadtrip: (.+)$/, (m, t) => 'Road trip: ' + t(m[1])],
@@ -231,18 +243,19 @@ const I18N = {
   },
   skip(node) {
     for (let el = node.nodeType === 1 ? node : node.parentElement; el; el = el.parentElement) {
-      if (el.hasAttribute && el.hasAttribute('data-noi18n')) return true;
+      if (el.hasAttribute && el.hasAttribute('data-noi18n')) return el.getAttribute('data-noi18n') === 'exact' ? 'exact' : true;
       if (el.classList && (el.classList.contains('gif-name') || el.id === 'ver')) return true;
       const tg = el.tagName; if (tg === 'SCRIPT' || tg === 'STYLE' || tg === 'TEXTAREA') return true;
     }
     return false;
   },
   textNode(n) {
-    if (this.busy || this.skip(n)) return;
+    const sk = this.skip(n);
+    if (this.busy || sk === true) return;
     const cur = n.data;
     if (this.lang === 'de') { if (n.__orig !== undefined && n.__tr === cur) { this.set(n, n.__orig); n.__tr = undefined; } return; }
     if (n.__tr === cur) return;                                       // schon übersetzt
-    const tr = this.tr(cur);
+    const tr = sk === 'exact' ? (Object.prototype.hasOwnProperty.call(I18N_EN, cur.trim()) ? I18N_EN[cur.trim()] : cur) : this.tr(cur);   // Songtitel-Felder: nur feste Statustexte
     if (tr !== cur) { n.__orig = cur; n.__tr = tr; this.set(n, tr); }
   },
   set(n, v) { this.busy = true; n.data = v; this.busy = false; },
@@ -298,6 +311,7 @@ const I18N = {
 };
 // Spielernamen, Songtitel, GIF-Namen nie übersetzen
 document.addEventListener('DOMContentLoaded', () => {
-  for (const id of ['spTitle', 'spArtist', 'ownAds', 'cctvInfo']) { const e = document.getElementById(id); if (e) e.setAttribute('data-noi18n', ''); }
+  for (const id of ['ownAds', 'cctvInfo']) { const e = document.getElementById(id); if (e) e.setAttribute('data-noi18n', ''); }
+  for (const id of ['spTitle', 'spArtist']) { const e = document.getElementById(id); if (e) e.setAttribute('data-noi18n', 'exact'); }
   I18N.start();
 });

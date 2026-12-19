@@ -6,7 +6,8 @@
 Nothing flickers fast; shapes breathe, flow and dance with the beat.</p>
 
 <p align="center"><img src="docs/images/kaleidoscope.jpg" width="49%"> <img src="docs/images/road-trip.jpg" width="49%"><br>
-<img src="docs/images/ascii-cover.jpg" width="49%"> <img src="docs/images/gif-party.jpg" width="49%"></p>
+<img src="docs/images/ascii-cover.jpg" width="49%"> <img src="docs/images/gif-party.jpg" width="49%"><br>
+<img src="docs/images/stormy-sea.jpg" width="49%"> <img src="docs/images/stormy-sea-1bit.jpg" width="49%"></p>
 
 ## Modes
 
@@ -18,10 +19,11 @@ Switch with **O** (or in the settings). The app never switches modes on its own.
 | 🌴 **Synthwave road trip** | An 80s car cruising through beach, desert, city, bridge and forest. Grid speed locked to the song’s BPM, billboards with pop-culture easter eggs, storms, diners, UFOs … |
 | ⌨ **ASCII cover** | The current album cover as a slowly turning 3D object made of characters, with a matrix-rain transition on every new song. |
 | 🐾 **GIF party** | Your own dancing GIFs on a disco stage, each one synced to the beat. Very rarely (1 : 1000 per bar) every GIF shows up at once – the chaos moment. |
+| 🌊 **Stormy sea** | A brig or trawler in a pixel-art storm. Swell in time with the music, rogue wave on drops, lightning in the cover colours. Optional 1-bit style (homage to *Return of the Obra Dinn*): on drops time freezes and the camera circles the ship. |
 
 Want to try the GIF party right away? `examples/gifs` has a few test dancers.
 
-**Filters:** 📹 CCTV and 📺 CRT (curved tube, scanlines; switching modes turns the TV off and on).
+**Filters:** 📹 CCTV, 📺 CRT (curved tube, scanlines; switching modes turns the TV off and on) and ◐ 1-bit.
 **Performance levels:** Full / Medium / Light, chosen automatically per computer – Light runs on old laptops with Intel HD graphics.
 
 ## Install (Windows)
@@ -53,6 +55,7 @@ Copy the whole folder to take everything with you. The performance level is reme
 | **Space** | hover / stop the car / freeze the dancers | **Double-click** | fullscreen |
 | **W** | next world (kaleidoscope) | **B** | bloom / road-side event / swap a dancer |
 | **C** | chaos moment (GIF party) | **L / K** | taste note: like / dislike |
+| **S / P / Z** | sea: ship / style / freeze a moment | | |
 | **T** | tap the beat | **D** | analysis scope |
 | **N** | new song | **R** | calibration recording (M / X = markers) |
 
@@ -90,6 +93,7 @@ app/module/               the visualizer, one file per job (loaded in this order
   08-modus-roadtrip.js    synthwave road trip
   09-modus-ascii.js       ASCII cover
   09-modus-gifparty.js    GIF party (decoder, beat detection, stage)
+  09-modus-see.js         stormy sea (waves, ship physics, pixel / 1-bit style)
   10-modi.js              mode switching
   11-audio-songs.js       audio input, song changes
   12-einstellungen.js     settings, presets
