@@ -1,7 +1,7 @@
 {
   "name": "kaleidoscope",
   "productName": "Kaleidoscope",
-  "version": "26.0.0",
+  "version": "26.1.0",
   "description": "Music-reactive kaleidoscope for Spotify: kaleidoscope worlds, synthwave road trip, ASCII cover art and a GIF dance party.",
   "main": "desktop/main.js",
   "private": true,
@@ -28,11 +28,36 @@
     "appId": "io.github.kaleidoscope.app",
     "productName": "Kaleidoscope",
     "artifactName": "Kaleidoscope-${version}-win-x64.${ext}",
-    "directories": { "output": "dist" },
-    "files": ["desktop/**", "package.json"],
-    "extraFiles": [{ "from": "app", "to": "app" }],
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "desktop/**",
+      "package.json"
+    ],
+    "extraFiles": [
+      {
+        "from": "app",
+        "to": "app"
+      }
+    ],
     "asar": true,
-    "win": { "target": [{ "target": "zip", "arch": ["x64"] }], "icon": "assets/icon.png" },
-    "linux": { "target": ["dir"], "icon": "assets/icon.png" }
+    "win": {
+      "target": [
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.png"
+    },
+    "linux": {
+      "target": [
+        "dir"
+      ],
+      "icon": "assets/icon.png"
+    }
   }
 }

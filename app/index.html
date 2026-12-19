@@ -243,7 +243,7 @@
       </div>
     </div>
 
-    <div class="hint">O = Modus (Kaleidoskop / Roadtrip / ASCII / GIF-Party) • Leertaste = Schweben/Anhalten • Doppelklick = Vollbild • T = Tap • D = Scope • N = neuer Song • E = Einstellungen • W = nächste Welt • B = Blüte • L/K = gefällt/stört • R = Aufnahme (M/X = Marker) • Doppelklick auf Regler = Standard • <span id="ver">v26</span></div>
+    <div class="hint">O = Modus (Kaleidoskop / Roadtrip / ASCII / GIF-Party / See) • Leertaste = Schweben/Anhalten • Doppelklick = Vollbild • T = Tap • D = Scope • N = neuer Song • E = Einstellungen • W = nächste Welt • B = Blüte • L/K = gefällt/stört • R = Aufnahme (M/X = Marker) • Doppelklick auf Regler = Standard • <span id="ver">v26</span></div>
   </div>
 
   <div id="settings">
@@ -251,7 +251,7 @@
 
     <div class="section-label">Modus</div>
     <div class="seg-toggle" id="modeToggle">
-      <button data-v="kaleido" class="active">🔮 Kaleido</button><button data-v="road">🌴 Roadtrip</button><button data-v="ascii">⌨ ASCII</button><button data-v="gif">🐾 GIF-Party</button>
+      <button data-v="kaleido" class="active">🔮 Kaleido</button><button data-v="road">🌴 Roadtrip</button><button data-v="ascii">⌨ ASCII</button><button data-v="gif">🐾 GIF-Party</button><button data-v="sea">🌊 See</button>
     </div>
     <div class="set-note">Taste <b>O</b> wechselt den Modus. Unten stehen nur die Einstellungen des gewählten Modus.</div>
 
@@ -364,6 +364,22 @@
     <div id="gifList" class="gif-list"></div>
     </div>
 
+    <div data-mode="sea">
+    <div class="section-label">Stürmische See</div>
+    <div class="set-note">Ein Schiff im Sturm als Pixel-Bild. Die große Welle läuft im Takt, Bass hebt den Seegang, ein Drop schickt eine Riesenwelle, Blitze kommen in den Cover-Farben.</div>
+    <div class="lookahead-row"><span>Schiff</span>
+      <div class="seg-toggle" id="seaShipToggle"><button data-v="0">Brigg</button><button data-v="1">Kutter</button></div></div>
+    <div class="lookahead-row"><span>Stil</span>
+      <div class="seg-toggle" id="seaStyleToggle"><button data-v="0">Pixel</button><button data-v="1">1-Bit</button></div></div>
+    <div class="lookahead-row" id="seaBitRow"><span>1-Bit-Farben</span>
+      <div class="seg-toggle" id="seaBitToggle"><button data-v="0">Papier</button><button data-v="1">Bernstein</button><button data-v="2">Phosphor</button><button data-v="3">Cover</button></div></div>
+    <div class="lookahead-row"><span>Auflösung</span>
+      <div class="seg-toggle" id="seaResToggle"><button data-v="0">grob</button><button data-v="1">mittel</button><button data-v="2">fein</button><button data-v="3">sehr fein</button></div></div>
+    <div class="lookahead-row"><span>Einfrieren bei Drop</span>
+      <div class="seg-toggle" id="seaFreezeToggle"><button data-v="1">An</button><button data-v="0">Aus</button></div></div>
+    <div class="set-note">1-Bit ist eine Hommage an den Look von „Return of the Obra Dinn“: Bei jedem Drop bleibt die Zeit stehen und die Kamera fährt um das Schiff. Tasten: B = Blitz, S = Schiff, P = Stil, Z = Moment einfrieren, Leertaste = Zeit anhalten.</div>
+    </div>
+
     <div data-mode="kaleido">
     <div class="section-label">Muster & Bewegung</div>
     <div class="set-group">
@@ -446,6 +462,7 @@
   <script src="module/08-modus-roadtrip.js"></script>
   <script src="module/09-modus-ascii.js"></script>
   <script src="module/09-modus-gifparty.js"></script>
+  <script src="module/09-modus-see.js"></script>
   <script src="module/10-modi.js"></script>
   <script src="module/11-audio-songs.js"></script>
   <script src="module/12-einstellungen.js"></script>

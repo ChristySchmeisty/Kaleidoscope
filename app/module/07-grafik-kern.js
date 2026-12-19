@@ -186,11 +186,13 @@ window.addEventListener('keydown', (e) => {
   if (k === 'b') {
     if (appMode === 'road' && RT.ok) notify('Roadtrip: ' + RT.randomNow(), 1800);     // im Roadtrip: sofort etwas am Straßenrand
     else if (appMode === 'gif' && DANCE.ok) { DANCE.swapOne(); notify('Tänzerwechsel', 1400); }
+    else if (appMode === 'sea' && SEA.ok) SEA.bolt();
     else if (appMode === 'kaleido') { look.fl = null; look.flCool = 0; look.nn = null; if (look.maybeFlower('phrase', 10)) notify('Blüte: ' + FLOWER_NAMES[look.flowerType], 2000); }
   }
   if (k === ' ') { e.preventDefault(); isHoverPaused = !isHoverPaused;
     if (appMode === 'road') notify(isHoverPaused ? '⏸ Angehalten – Leertaste: weiterfahren' : '▶ Weiter geht’s', 1600);
-    if (appMode === 'gif') notify(isHoverPaused ? '🧊 Freeze! – Leertaste: weitertanzen' : '💃 Weiter geht’s', 1600); }
+    if (appMode === 'gif') notify(isHoverPaused ? '🧊 Freeze! – Leertaste: weitertanzen' : '💃 Weiter geht’s', 1600);
+    if (appMode === 'sea') notify(isHoverPaused ? '❄ Zeit angehalten – Leertaste: weiter' : '▶ Weiter geht’s', 1600); }
   if (['1', '2', '3', '4', '5', '6'].includes(k)) {
     const target = presetOrder[parseInt(k) - 1];
     document.querySelector(`.preset-btn[data-preset="${target}"]`)?.click();
@@ -215,6 +217,7 @@ function tasteNote(kind) {
     roadtrip: appMode === 'road' && RT.ok ? RT.describe() : null,
     ascii: appMode === 'ascii' && ASC.ok ? ASC.describe() : null,
     gifParty: appMode === 'gif' && DANCE.ok ? DANCE.describe() : null,
+    see: appMode === 'sea' && SEA.ok ? SEA.describe() : null,
     leistung: PERF.describe(), filter: FILTER.mode ? 'CCTV' : '', aufloesung: Math.round(renderScale * 100) + '%'
   });
   LS.set('kal.taste', JSON.stringify(list.slice(-500)));
@@ -297,7 +300,10 @@ const POST = {
       c += (texture2D(p_tex, v_uv + p_dir * 3.2307692).rgb + texture2D(p_tex, v_uv - p_dir * 3.2307692).rgb) * 0.0702703;
       gl_FragColor = vec4(c, 1.0);
     }`),
-  final: makeProgram(VS_POST, PH + `uniform sampler2D p_img, p_b1, p_b2; uniform float p_bloom, p_ca, p_soft, p_bright, p_sat, p_cctv, p_time, p_crt, p_tv, p_lines; uniform vec2 p_res;
+  final: makeProgram(VS_POST, PH + `uniform sampler2D p_img, p_b1, p_b2; uniform float p_bloom, p_ca, p_soft, p_bright, p_sat, p_cctv, p_time, p_crt, p_tv, p_lines, p_bit; uniform vec2 p_res; uniform vec3 p_bitDark, p_bitLight;
+    float bay2(vec2 a){ a = floor(a); return fract(dot(a, vec2(0.5, a.y * 0.75))); }
+    float bay8(vec2 a){ return bay2(0.25 * a) * 0.0625 + bay2(0.5 * a) * 0.25 + bay2(a); }
+    float lumAt(vec2 q){ vec3 x = texture2D(p_img, q).rgb + texture2D(p_b1, q).rgb * p_bloom * 0.6; x = x / (1.0 + x); return dot(x, vec3(0.3, 0.55, 0.15)) * p_bright; }
     float hh(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
     void main() {
       vec2 uv = v_uv;
@@ -355,6 +361,14 @@ const POST = {
         vec2 vg = uv - 0.5; c *= 1.0 - 0.75 * dot(vg, vg);
         c += vec3(0.035) * smoothstep(0.45, 0.0, length(v_uv - vec2(0.27, 0.78))) * step(corner, 0.0);   // Spiegelung auf der Scheibe
       }
+      if (p_bit > 0.5) {                                           // 1-Bit: zwei Farben, Raster-Schattierung, Umrisse (Hommage an den Obra-Dinn-Look)
+        float rowsV = min(p_res.y, 360.0); vec2 vres = vec2(floor(rowsV * p_res.x / p_res.y), rowsV);
+        vec2 cell = floor(v_uv * vres), cuv = (cell + 0.5) / vres, d1 = 1.0 / vres;
+        float l0 = lumAt(cuv), lx = lumAt(cuv + vec2(d1.x, 0.0)), ly = lumAt(cuv + vec2(0.0, d1.y)), lx2 = lumAt(cuv - vec2(d1.x, 0.0)), ly2 = lumAt(cuv - vec2(0.0, d1.y));
+        float edge = step(0.16, max(abs(lx - lx2), abs(ly - ly2)) - 0.04 * l0);
+        float on = step(bay8(cell), pow(l0, 0.8) * 1.35 - 0.04) * (1.0 - edge);
+        c = mix(p_bitDark, p_bitLight, on);
+      }
       float dn = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453);
       gl_FragColor = vec4(c + (dn - 0.5) / 255.0, 1.0);    // Dithering gegen Banding auf dem 4K-TV
     }`),
@@ -362,7 +376,7 @@ const POST = {
 const PU = {};
 for (const [k, prog] of Object.entries(POST)) {
   PU[k] = {};
-  for (const n of ['p_scene', 'p_prev', 'p_decay', 'p_zoom', 'p_rot', 'p_aspect', 'p_tex', 'p_texel', 'p_thr', 'p_dir', 'p_img', 'p_b1', 'p_b2', 'p_bloom', 'p_ca', 'p_soft', 'p_bright', 'p_sat', 'p_cctv', 'p_time', 'p_res', 'p_crt', 'p_tv', 'p_lines'])
+  for (const n of ['p_scene', 'p_prev', 'p_decay', 'p_zoom', 'p_rot', 'p_aspect', 'p_tex', 'p_texel', 'p_thr', 'p_dir', 'p_img', 'p_b1', 'p_b2', 'p_bloom', 'p_ca', 'p_soft', 'p_bright', 'p_sat', 'p_cctv', 'p_time', 'p_res', 'p_crt', 'p_tv', 'p_lines', 'p_bit', 'p_bitDark', 'p_bitLight'])
     PU[k][n] = gl.getUniformLocation(prog, n);
 }
 // Render-Ziele: HDR (16 Bit Fließkomma), wenn die Grafikkarte es kann, sonst 8 Bit
@@ -450,6 +464,8 @@ function runPost(frame, dt) {
   gl.uniform1f(PU.final.p_bloom, bloom > 0.002 ? bloom * (b2 ? 1 : 0.6) : 0);
   gl.uniform1f(PU.final.p_cctv, FILTER.mode === 1 ? 1 : 0);
   gl.uniform1f(PU.final.p_crt, FILTER.mode === 2 ? 1 : 0);
+  gl.uniform1f(PU.final.p_bit, FILTER.mode === 3 ? 1 : 0);
+  gl.uniform3fv(PU.final.p_bitDark, FILTER_BIT[0]); gl.uniform3fv(PU.final.p_bitLight, FILTER_BIT[1]);
   gl.uniform1f(PU.final.p_tv, Math.min(typeof modeFade === 'number' ? modeFade : 1, FILTER.tvOn()));
   gl.uniform1f(PU.final.p_lines, Math.max(150, Math.min(300, canvas.height / 3))); gl.uniform1f(PU.final.p_time, performance.now() / 1000 % 1000);
   gl.uniform2f(PU.final.p_res, canvas.width, canvas.height);
