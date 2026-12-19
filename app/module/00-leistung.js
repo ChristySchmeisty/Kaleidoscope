@@ -45,13 +45,13 @@ const PERF = {
 // Versteckt nebenbei eine niedrige Auflösung – ideal für Light.
 // Röhre: gewölbte Scheibe, Zeilen, Lochmaske, Überstrahlen. Moduswechsel = Fernseher aus und wieder an, oben rechts der Kanal.
 const FILTER = { mode: 0, onT: 0, tvOn() { return this.mode === 2 ? Math.min(1, (performance.now() - this.onT) / 900) : 1; } };
-const CCTV_CAMS = { kaleido: 'CAM 01 · LOBBY', road: 'CAM 02 · HIGHWAY', ascii: 'CAM 03 · SERVERRAUM', gif: 'CAM 04 · TANZFLÄCHE', sea: 'CAM 05 · AUSGUCK' };
+const CCTV_CAMS = { kaleido: 'CAM 01 · LOBBY', road: 'CAM 02 · HIGHWAY', ascii: 'CAM 03 · SERVERRAUM', gif: 'CAM 04 · TANZFLÄCHE', sea: 'CAM 05 · AUSGUCK', ski: 'CAM 06 · GIPFEL' };
 const FILTER_BIT = [[0.17, 0.13, 0.09], [0.94, 0.89, 0.78]];           // 1-Bit-Filter: dunkles Braun auf Papier
 function filterSet(m) {
   if (m === 2 && FILTER.mode !== 2) { FILTER.onT = performance.now(); crtChannel(true); }   // Röhre schaltet sich ein
   FILTER.mode = m; perfRefreshUI(); cctvOsd(); if (PERF.ready) PERF.apply();
 }
-const CRT_CH = { kaleido: ['01', 'KALEIDOSKOP'], road: ['02', 'ROADTRIP'], ascii: ['03', 'ASCII'], gif: ['04', 'GIF-PARTY'], sea: ['05', 'SEE'] };
+const CRT_CH = { kaleido: ['01', 'KALEIDOSKOP'], road: ['02', 'ROADTRIP'], ascii: ['03', 'ASCII'], gif: ['04', 'GIF-PARTY'], sea: ['05', 'SEE'], ski: ['06', 'PISTE'] };
 let crtLastMode = null, crtHideT = 0;
 function crtChannel(force) {
   let el = document.getElementById('crtOsd');

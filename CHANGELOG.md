@@ -1,5 +1,15 @@
 # Changelog
 
+## v26.2.0 – 2026-12-19
+
+- New mode ⛷ **Ski slope**: a pixel-art mountain at night with a floodlit slope. Every detected note sends a skier down –
+  colour = pitch (C red … B pink), bright and small = high, dark and big = low. The tracks paint a picture over the song.
+  *Rainbow* routes give every pitch its own lane, *Free* lets everyone carve wildly. A drop sets off fireworks in the
+  cover colours (everyone hops), a song change sends the snow groomer to smooth the slope.
+- New note detection for this mode (its own semitone spectrum D2…C7): catches fast repeated notes, ignores kick drums
+  and sidechain pumping, sorts out overtones, gets stricter on its own in dense drops. Settings: *Calm / Normal / Everything*.
+- Keys in the ski slope: B = fireworks, G = snow groomer, V = switch routes, Space = pause.
+
 ## v26.1.0 – 2026-12-19
 
 - New mode 🌊 **Stormy sea**: a brig (or a trawler) in a storm, rendered as pixel art. The big swell rolls in time

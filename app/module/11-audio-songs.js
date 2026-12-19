@@ -108,6 +108,7 @@ function onNewSong(src) {
   if (now - lastNewSong.t < 5000 && lastNewSong.src !== src) return;
   lastNewSong = { t: now, src };
   if (rec) rec.event('newSong', src);
+  if (window.SKI) SKI.newSong();                                 // Skipiste: Pistenraupe walzt die Spuren glatt
   if (src === 'silence' || !brain) { look.newSong(); return; }   // bei 'silence' hat das Brain schon zurückgesetzt
   // Spotify mit Crossfade: Tempo & Charakter werden neu bestimmt, sobald der neue Song dominiert (-> cb.retune)
   brain.songChange(src === 'spotify' ? xfadeSec : 0);
@@ -198,6 +199,7 @@ async function connectAudio() {
     node.port.onmessage = (e) => onFeature(e.data);
     const mute = audioCtx.createGain(); mute.gain.value = 0;
     src.connect(node); node.connect(mute); mute.connect(audioCtx.destination);
+    if (window.SKI) SKI.attach(audioCtx, src);                    // Skipiste: eigene Notenerkennung (rechnet nur, wenn der Modus läuft)
 
     // Optionaler Verzögerungs-Pfad für den Vorblick-Modus
     delayNode = audioCtx.createDelay(10.0);
@@ -230,6 +232,7 @@ function disconnectAudio() {
   if (audioStream) audioStream.getTracks().forEach(t => t.stop());
   const ctx = audioCtx;
   audioCtx = null; audioStream = null; brain = null; isConnected = false; clockOff = null;
+  if (window.SKI) SKI.detach();
   if (ctx) ctx.close().catch(() => {});
   startBtn.textContent = '🎵 Reise starten';
 }

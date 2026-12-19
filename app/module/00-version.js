@@ -1,6 +1,6 @@
 // Kaleidoscope – app version. Single source of truth: the release tag (vX.Y.Z), package.json and the
 // auto-updater all compare against this. Bump it with:  npm run bump -- 26.1.0
-const APP_VERSION = '26.1.0';
+const APP_VERSION = '26.2.0';
 function appVersionLabel(v) { const p = String(v).split('.'); return 'v' + (p[2] && p[2] !== '0' ? p.join('.') : p[1] && p[1] !== '0' ? p[0] + '.' + p[1] : p[0]); }
 document.addEventListener('DOMContentLoaded', () => { const el = document.getElementById('ver'); if (el) el.textContent = appVersionLabel(APP_VERSION); });
 

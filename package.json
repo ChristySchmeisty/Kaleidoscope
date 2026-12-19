@@ -1,7 +1,7 @@
 {
   "name": "kaleidoscope",
   "productName": "Kaleidoscope",
-  "version": "26.1.0",
+  "version": "26.2.0",
   "description": "Music-reactive kaleidoscope for Spotify: kaleidoscope worlds, synthwave road trip, ASCII cover art and a GIF dance party.",
   "main": "desktop/main.js",
   "private": true,

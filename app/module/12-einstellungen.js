@@ -67,7 +67,7 @@ function refreshChecks() {
 function snapshot() {
   return {
     style: look.style, sliders: Object.fromEntries(SLIDERS.map(S => [S.id, +S.el.value])),
-    mode: modeNext || appMode, ascii: { mode: ASC.mode, cs: ASC.cs, col: ASC.col, dens: ASC.dens, rot: ASC.rot }, gif: DANCE.getSet(), sea: SEA.getSet(), filter: FILTER.mode,
+    mode: modeNext || appMode, ascii: { mode: ASC.mode, cs: ASC.cs, col: ASC.col, dens: ASC.dens, rot: ASC.rot }, gif: DANCE.getSet(), sea: SEA.getSet(), ski: SKI.getSet(), filter: FILTER.mode,
     flowers: look.flowerSetting, retro: look.retroSetting, worlds: look.worldSetting, spag: look.spagSetting, roadTempo: RT.tempo, roadEv: RT.evSetting,
     worldsOn: look.worldsOn.slice(), flowersOn: look.flowersOn.slice(), symOn: { ...symOn }
   };
@@ -85,7 +85,7 @@ function applySnapshot(sn) {
   const onlyRoad = !look.worldsOn.some((v, j) => v && j !== 3);              // alte Einstellung „nur Synthwave“ -> Roadtrip-Modus
   if (onlyRoad) look.worldsOn = [true, true, false, false, false, false];
   look.worldsOn[3] = false;
-  applyAscii(sn.ascii); DANCE.applySet(sn.gif); SEA.applySet(sn.sea); filterSet(sn.filter || 0);
+  applyAscii(sn.ascii); DANCE.applySet(sn.gif); SEA.applySet(sn.sea); SKI.applySet(sn.ski); filterSet(sn.filter || 0);
   setMode(sn.mode || (onlyRoad ? 'road' : 'kaleido'), !!sn.instant);
   look.flowersOn = sn.flowersOn ? sn.flowersOn.slice() : new Array(9).fill(true);
   for (const n of SYM_ALL) symOn[n] = sn.symOn ? !!sn.symOn[n] : true;
@@ -157,7 +157,7 @@ resetBtn.addEventListener('click', () => {
   look.worldSetting = 1; setSeg('worldToggle', 1);
   look.spagSetting = 1; setSeg('spagToggle', 1);
   RT.tempo = 1; setSeg('roadTempoToggle', 1); RT.evSetting = 1; setSeg('roadEvToggle', 1);
-  applyAscii(null); DANCE.applySet(null); SEA.applySet(null); filterSet(0); setMode('kaleido');
+  applyAscii(null); DANCE.applySet(null); SEA.applySet(null); SKI.applySet(null); filterSet(0); setMode('kaleido');
   setStyle('reise');
   look.worldsOn.fill(true); look.worldsOn[3] = false; look.flowersOn.fill(true); for (const n of SYM_ALL) symOn[n] = true;
   refreshChecks(); look.fastT = 5; markCfgPreset('');
@@ -231,7 +231,7 @@ presetBtns.forEach(b => b.addEventListener('click', () => setTimeout(saveSetting
     if (st.spag !== undefined) { look.spagSetting = st.spag; setSeg('spagToggle', st.spag); }
     if (st.roadTempo) { RT.tempo = st.roadTempo; setSeg('roadTempoToggle', st.roadTempo); }
     if (st.roadEv !== undefined) { RT.evSetting = st.roadEv; setSeg('roadEvToggle', st.roadEv); }
-    applyAscii(st.ascii); DANCE.applySet(st.gif); SEA.applySet(st.sea); filterSet(st.filter || 0);
+    applyAscii(st.ascii); DANCE.applySet(st.gif); SEA.applySet(st.sea); SKI.applySet(st.ski); filterSet(st.filter || 0);
     const onlyRoad = !look.worldsOn.some((v, j) => v && j !== 3);             // Umzug alter Einstellungen
     if (onlyRoad) look.worldsOn = [true, true, false, false, false, false];
     look.worldsOn[3] = false;

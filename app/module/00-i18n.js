@@ -39,8 +39,8 @@ const I18N_EN = {
   'Nachzieh-Spuren entlang der Flugrichtung und weiches Leuchten. 0 % = klares Bild ohne Spuren.':
     'Motion trails along the flight direction and soft glow. 0 % = clear image without trails.',
   'Nachglühen': 'Afterglow',
-  'O = Modus (Kaleidoskop / Roadtrip / ASCII / GIF-Party / See) • Leertaste = Schweben/Anhalten • Doppelklick = Vollbild • T = Tap • D = Scope • N = neuer Song • E = Einstellungen • W = nächste Welt • B = Blüte • L/K = gefällt/stört • R = Aufnahme (M/X = Marker) • Doppelklick auf Regler = Standard •':
-    'O = mode (Kaleidoscope / Road trip / ASCII / GIF party / Sea) • Space = hover/stop • Double-click = fullscreen • T = tap • D = scope • N = new song • E = settings • W = next world • B = bloom • L/K = like/dislike • R = recording (M/X = markers) • Double-click a slider = default •',
+  'O = Modus (Kaleidoskop / Roadtrip / ASCII / GIF-Party / See / Piste) • Leertaste = Schweben/Anhalten • Doppelklick = Vollbild • T = Tap • D = Scope • N = neuer Song • E = Einstellungen • W = nächste Welt • B = Blüte • L/K = gefällt/stört • R = Aufnahme (M/X = Marker) • Doppelklick auf Regler = Standard •':
+    'O = mode (Kaleidoscope / Road trip / ASCII / GIF party / Sea / Ski slope) • Space = hover/stop • Double-click = fullscreen • T = tap • D = scope • N = new song • E = settings • W = next world • B = bloom • L/K = like/dislike • R = recording (M/X = markers) • Double-click a slider = default •',
   // ---------- settings ----------
   '⚙ Einstellungen': '⚙ Settings',
   'Alles auf Standard (Farben & Spotify bleiben)': 'Everything back to default (colours & Spotify stay)',
@@ -135,6 +135,15 @@ const I18N_EN = {
     '1-bit is a homage to the look of “Return of the Obra Dinn”: on every drop time stands still and the camera circles the ship. Keys: B = lightning, S = ship, P = style, Z = freeze the moment, Space = stop time.',
   '❄ Zeit angehalten – Leertaste: weiter': '❄ Time stopped – Space: continue',
   'AUSGUCK': 'CROW’S NEST', 'SEE': 'SEA',
+  // ---------- Skipiste ----------
+  '⛷ Piste': '⛷ Slope', 'Skipiste': 'Ski slope', 'Routen': 'Routes', 'Regenbogen': 'Rainbow', 'Frei': 'Free', 'frei': 'free', 'Spuren': 'Tracks',
+  'Verblassen': 'Fade', 'Bis Songende': 'Until song end', 'Notenerkennung': 'Note detection', 'Alles': 'Everything', 'Notennamen': 'Note names',
+  'Nachts am Berg: Jede erkannte Note schickt einen Skifahrer los. Farbe = Ton (C rot … H pink), hell und klein = hoch, dunkel und groß = tief. Die Spuren malen über den Song ein Bild, ein Drop zündet ein Feuerwerk, beim Songwechsel walzt die Pistenraupe alles glatt.':
+    'A mountain at night: every detected note sends a skier down. Colour = pitch (C red … B pink), bright and small = high, dark and big = low. Over the song the tracks paint a picture, a drop sets off fireworks, and on a song change the snow groomer smooths everything out.',
+  '„Regenbogen“: jeder Ton hat seine eigene Bahn. „Ruhig“ zeigt weniger, aber sicherere Noten, „Alles“ erwischt mehr. Tasten: B = Feuerwerk, G = Pistenraupe, V = Routen wechseln, Leertaste = anhalten.':
+    '“Rainbow”: every pitch has its own lane. “Calm” shows fewer but surer notes, “Everything” catches more. Keys: B = fireworks, G = snow groomer, V = switch routes, Space = pause.',
+  '🎆 Feuerwerk': '🎆 Fireworks', '🚜 Pistenraupe': '🚜 Snow groomer', '⏸ Piste angehalten – Leertaste: weiter': '⏸ Slope paused – Space: continue',
+  'GIPFEL': 'SUMMIT', 'PISTE': 'SLOPE',
   // ---------- names ----------
   'Fraktal': 'Fractal', 'Raum-Tunnel': 'Space tunnel', 'Organische Höhle': 'Organic cave', 'Hyperraum': 'Hyperspace',
   'Lilie': 'Lily', 'Hibiskus': 'Hibiscus', 'Zackenstern': 'Spiky star', 'Dahlie': 'Dahlia', 'Kirschblüte': 'Cherry blossom', 'Sonnenblume': 'Sunflower', 'Orchidee': 'Orchid',
@@ -187,6 +196,8 @@ const I18N_PATTERNS = [
   [/^Stil: (.+)$/, (m, t) => 'Style: ' + t(m[1])],
   [/^Blüte: (.+)$/, (m, t) => 'Bloom: ' + t(m[1])],
   [/^Modus: (.+)$/, (m, t) => 'Mode: ' + t(m[1])],
+  [/^Routen: (.+)$/, (m, t) => 'Routes: ' + t(m[1])],
+  [/^(\d+) Fahrer$/, (m) => `${m[1]} skiers`],
   [/^Roadtrip: (.+)$/, (m, t) => 'Road trip: ' + t(m[1])],
   [/^Preset: (.+)$/, (m, t) => 'Preset: ' + t(m[1])],
   [/^Leistung: (.+)$/, (m, t) => 'Performance: ' + t(m[1])],
